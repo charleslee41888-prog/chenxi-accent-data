@@ -1,0 +1,2 @@
+563dc2daef3aebac26bebecc3793b926b561804d296ab6232be7cdf8c0ee875c  Chenxi-Capture-1.0.2.apk
+56e1dd90424d38ebb2d6a031c943119590f159fbf686e3b03026eccfc66ce6ba  Chenxi-Capture-1.0.2.zip
