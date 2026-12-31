@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-eVA7Gsnm2Uo72ST/uJP+yo5al6deq7Z06JXWZfsajMM=' blob:; worker-src blob:; media-src blob:">
+<meta name="theme-color" content="#f8f8f6">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,address=no,email=no">
+<meta name="description" content="不用安装，也不用注册。用辰溪话回答生活里的小问题，录完加密后自己发给邀请人。">
+<title>辰溪话采录 · 打开就能录</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2307604e'/%3E%3Cpath d='M8 17v6m6-12v18m6-22v26m6-21v16m6-11v6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#0c634e;--ink:#192d26;--muted:#596861;--soft:#e8f2ed;--paper:#fff;--line:#e7ebe7;--bg:#f8f8f6;--warm:#905122;--red:#a43d31}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+button,a,label,input,textarea{font:inherit;touch-action:manipulation}
+button,a.download,.upload{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--paper);border:1px solid #d4ddd7;border-radius:12px;cursor:pointer;padding:11px 14px;color:var(--green);min-height:50px;font-weight:600;line-height:1.45}
+button:not(:disabled):active,a.download:active,.upload:active{transform:translateY(1px);background:#edf3ee}
+button:disabled{opacity:.47;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #448778;outline-offset:3px}
+button.main,a.main,.upload.main{background:var(--green);color:white;font-size:19px;border-color:transparent;min-height:56px}
+button.main:active:not(:disabled),a.main:active,.upload.main:active{background:#074a3a}
+button.text,button.brand{min-height:42px;border:0;padding:4px 0;background:transparent;font-size:15px;font-weight:550}
+button.brand{font-size:18px;letter-spacing:.04em;color:var(--ink);font-weight:680}
+.brand svg{width:31px;height:31px}
+svg{vertical-align:middle;flex:none}
+.icon{height:21px;width:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#frame{max-width:576px;padding:12px 16px 28px;margin:auto;padding-top:max(env(safe-area-inset-top),12px);padding-bottom:max(env(safe-area-inset-bottom),28px)}
+header,footer,.between,.nav,.actions,.row{display:flex;align-items:center;gap:12px}
+header,.between,.nav{justify-content:space-between}
+header{margin:0 4px 16px}
+footer{margin-top:20px;gap:8px;justify-content:center;font-size:13px;color:var(--muted);line-height:1.3}
+footer i{display:block;width:3px;height:3px;background:#9eaaa2;border-radius:50%}
+footer button.text{font-size:inherit;min-height:36px}
+main{outline:none}
+h1{font-size:clamp(25px,6.6vw,32px);line-height:1.4;letter-spacing:.01em;font-weight:700}
+h2{font-size:21px;line-height:1.45}
+h3{font-size:17px;line-height:1.5}
+p{font-size:16px;color:var(--muted)}
+.small{font-size:14px;color:var(--muted);line-height:1.6}
+.gray{color:var(--muted)}
+.eyebrow{font-size:14px;color:var(--green);font-weight:650;letter-spacing:.05em}
+.paper{background:var(--paper);border:1px solid rgba(35,54,46,.07);border-radius:20px;padding:22px;box-shadow:0 3px 10px rgba(20,42,29,.025)}
+.stack>*+*{margin-top:16px}
+.stack.tight>*+*{margin-top:10px}
+.stack button:not(.text):not(.smallBtn),.stack a.download,.stack .upload{width:100%}
+.stack>.actions,.stack>.between{gap:10px}
+.actions>*{flex:1;min-width:0}
+.actions,.row{flex-wrap:wrap}
+.actions>.main{flex:1.45}
+.actions button{font-size:16px}
+.hero{overflow:hidden;padding:0}
+.heroArt{position:relative;background:#f5f4ea;padding-top:24px;isolation:isolate}
+.heroArt h1,.heroArt .lead{position:relative;z-index:1;padding:0 24px}
+.heroArt .lead{font-size:16px;color:#465c51;margin-top:6px}
+.river{display:block;width:100%;height:auto;margin-top:0}
+.heroBody{padding:22px 24px 24px}
+.heroBody .main{font-size:20px}
+.rule{height:1px;background:var(--line);margin:16px 0}
+.hint{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--muted);line-height:1.6}
+.hint .icon{color:var(--green);margin-top:2px;width:20px;height:20px}
+.heroLinks{display:flex;justify-content:space-evenly;margin-top:8px;gap:6px}
+.heroLinks button.text{font-size:16px}
+.heroLinks:has(button:only-child){justify-content:center}
+.inset{background:#f4f6f4;border-radius:12px;padding:14px 16px}
+.chip{background:var(--soft);color:var(--green);border-radius:7px;padding:4px 9px;font-size:14px;font-weight:600}
+.warn,#notice{background:#fcf2e6;color:#814518;padding:12px 16px;border-radius:12px;font-size:15px}
+#notice{margin-bottom:12px;position:relative}
+#notice.ok{background:#e1efe8;color:#145944}
+.warn .text{min-height:32px;margin-top:4px;color:#75421b;text-decoration:underline;text-underline-offset:4px}
+.warn p{color:inherit;font-size:inherit}
+.nav{margin:-4px 0 12px;min-height:40px}
+.nav .text{font-size:16px}
+.nav .text .icon{width:18px}
+.nav .small{font-weight:550;font-size:14px}
+.check{cursor:pointer;display:flex;align-items:flex-start;gap:12px;color:var(--ink);font-size:16px;padding:12px 0}
+.check+.check{border-top:1px solid var(--line)}
+.check input{flex:0 0 22px;width:22px;height:22px;accent-color:var(--green);margin:1px 0 0}
+.check small{display:block;color:var(--muted);font-size:14px;line-height:1.6;margin-top:4px}
+.green{color:var(--green)}
+.danger,button.danger{color:var(--red)}
+.progress{display:flex;gap:4px;margin:0}
+.progress i{height:5px;background:#e3e9e4;flex:1;border-radius:3px}
+.progress .done{background:var(--green)}
+.progress .skip{background:#c6b087}
+.progress .here{outline-offset:2px;outline:1px solid var(--green)}
+.cue{font-size:clamp(24px,6.7vw,31px);line-height:1.55;font-weight:650;min-height:3.1em}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 0 8px;gap:12px}
+.record,.stack button.record:not(.text):not(.smallBtn){width:106px;height:106px;color:white;border-radius:50%;border:0;background:var(--green);box-shadow:0 0 0 10px var(--soft);margin:8px 0;position:relative}
+.record .icon{width:44px;height:44px;stroke-width:1.55}
+.record.stop,.stack button.record.stop:not(.text):not(.smallBtn){background:#ac4538;box-shadow:0 0 0 10px #faece7}
+.record.stop .icon{width:36px;height:36px;fill:white}
+.wave{width:100%;height:49px;display:flex;justify-content:center;align-items:center;gap:4px}
+.wave i{width:4px;min-height:3px;border-radius:3px;background:#398368;height:4px}
+.time{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.stage p{text-align:center;font-size:15px}
+#captureCaption{font-size:18px;font-weight:650}
+.playback{min-width:0;border-radius:12px;padding:12px 14px;background:#f1f6f3}
+.playback audio{display:block;width:100%;height:46px;margin-top:6px}
+.playback .between,.playback .text{min-height:36px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+details{font-size:16px;line-height:1.6}
+details[open]>summary{margin-bottom:12px}
+details p+p{margin-top:8px}
+textarea,input[type=text]{width:100%;border-radius:10px;border:1px solid #cbd7d0;font-family:inherit;color:var(--ink);font-size:17px;padding:12px;resize:vertical;line-height:1.6;background:white}
+.qa{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:12px 0}
+.qa+.qa{border-top:1px solid var(--line)}
+.topic{margin-top:22px;color:var(--green);display:flex;align-items:center;gap:10px}
+.topic:after{content:"";background:var(--line);height:1px;flex:1}
+.qa .idx{color:#648572;font-size:15px;padding-top:2px;font-variant-numeric:tabular-nums}
+button.qa{width:100%;display:grid;text-align:left;border-radius:0;color:var(--ink);font-size:16px;font-weight:500;border:0;grid-template-columns:26px 1fr 58px;line-height:1.5}
+button.qa span:last-child{font-size:14px;justify-self:end}
+button.qa+.qa{border-top:1px solid var(--line)}
+#overlay{position:fixed;inset:0;background:rgba(19,34,27,.42);z-index:20;display:flex;padding:18px;align-items:center;justify-content:center}
+.dialog{background:white;max-width:390px;border-radius:18px;padding:22px;width:100%}
+.dialog p{margin:12px 0 20px;white-space:pre-line}
+.dialog .main{min-height:50px;font-size:17px}
+.dialog .actions button{flex:1}
+[hidden]{display:none!important}
+.code{display:block;user-select:all;font-size:15px;color:var(--ink);line-height:1.55;overflow-wrap:anywhere;font-family:Consolas,monospace}
+.paper>.text,.center{margin-left:auto;margin-right:auto;text-align:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.spread>button.text{flex:1;min-height:44px}
+.spread>button.text:first-child{justify-content:flex-start}
+.spread>button.text:last-child{justify-content:flex-end}
+.bigok{width:62px;height:62px;border-radius:50%;background:var(--soft);color:var(--green);display:grid;place-items:center;margin:0 auto 12px}
+.bigok .icon{width:32px;height:32px}
+#job{font-size:15px;color:var(--green);text-align:center}
+@media(max-width:360px){#frame{padding-left:12px;padding-right:12px}.paper:not(.hero),.heroBody{padding:16px}.heroArt h1,.heroArt .lead{padding:0 16px}.heroLinks button.text{font-size:15px}.actions button{padding:10px 8px}header{margin-bottom:12px}.check{font-size:15px}.cue{font-size:23px}}
+@media(min-width:768px){#frame{padding-top:32px}.heroArt{padding-top:32px}header{margin-bottom:24px}.heroBody,.paper:not(.hero){padding:28px}.heroArt h1,.heroArt .lead{padding:0 28px}.heroArt h1{font-size:34px}.heroBody button.main{min-height:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="frame">
+<header>
+  <button class="brand" data-act="home" aria-label="辰溪话采录首页"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#11634e"/><path d="M8 16v5m5-10v14m5-18v22m5-16v11m5-8v4" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>辰溪话采录</button>
+  <button id="help" class="text" data-act="help">使用帮助</button>
+</header>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<main id="main" tabindex="-1">
+ <div class="paper"><h1>正在准备题目…</h1><p>如果页面没有打开，请点右上角菜单，用手机浏览器打开本页。</p></div>
+</main>
+<footer><span>自愿参加</span><i></i><span>录音留在本机</span><i></i><button class="text" data-act="privacy">使用与隐私</button></footer>
+</div>
+<input type="file" id="file" accept="audio/*,.wav,.m4a,.aac,.mp3,.ogg,.amr" hidden>
+<div id="overlay" hidden><div role="dialog" aria-modal="true" aria-labelledby="dialogTitle" class="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div class="actions"><button id="no">取消</button><button class="main" id="yes">确定</button></div></div></div>
+<template id="landscape"><svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="river" preserveAspectRatio="xMidYMax slice">
+<defs>
+ <g id="cottage">
+  <path d="M0 14H31V32H0z" fill="#fff9e9"/>
+  <path d="M31 14l10-12 10 12v18H31z" fill="#dfded0"/>
+  <path d="M-5 15L5 2l37-1-11 14z" fill="#395f51"/>
+  <path d="M-5 15l36-.3L41 2l13 13" fill="none" stroke="#284f43" stroke-width="2.6"/>
+  <path d="M5 19h6v6H5zM18 18h7v14h-7zM38 19h6v6h-6z" fill="#9a7653"/>
+ </g>
+ <g id="wood">
+  <path d="M2 26L8 0l7 26zM10 26l7-21 6 21zM-6 26L0 7l5 19z" />
+ </g>
+ <g id="reed"><path d="M0 0q-1-10-6-15m6 15q0-16 4-22M0 0q4-9 10-11" stroke="currentColor" fill="none" stroke-width="1.7"/></g>
+</defs>
+<path fill="#f5f4ea" d="M0 0H560V200H0z"/>
+<circle cx="383" cy="48" r="31" fill="#e8b07a"/>
+<path d="M0 88Q34 79 63 80T119 67L162 44Q178 38 211 62L245 77Q260 80 310 54L326 51Q346 56 366 69T404 69L462 31Q479 29 508 49L560 36V154H0" fill="#dce5d9"/>
+<path d="M0 71l33-24q20-9 42 5l42 27 53 13 51-19q15-4 33 6l48 21 53-12 49-12 59-25 58 10 39-8v78H0" fill="#bacfc2"/>
+<path d="M0 53q42 4 89 28l64 3q36 5 63 17t80 10l78-10 51-19q25-16 54-14l81-24v94H0" fill="#8eb4a2"/>
+<path d="M0 67q52 4 88 31 36 14 115 11l57 13 106 5 35-18 65-11q40-17 94-22v84H0" fill="#649781"/>
+<path d="M0 122q88 10 142 4l242-7 176-7v88H0" fill="#d6e7df"/>
+<path d="M0 83q32 9 50 17 37 12 64 11l49 9 36 2 47 8q-18 5-87 5l-62 8L0 148" fill="#477a64"/>
+<path d="M560 92l-28 2-39 16-47-3-30 8-33 4-54 5 14 4 69-1 54 8 94 5" fill="#477d66"/>
+<g fill="#396952"><use href="#wood" x="61" y="84"/><use href="#wood" x="185" y="102"/><use href="#wood" x="138" y="96"/><use href="#wood" x="480" y="87"/><use href="#wood" x="509" y="82"/></g>
+<use href="#cottage" transform="translate(75 83) scale(1.07)"/>
+<use href="#cottage" transform="translate(120 94) scale(.86)"/>
+<use href="#cottage" transform="translate(155 101) scale(.65)"/>
+<use href="#cottage" transform="translate(443 95) scale(.7)"/>
+<path d="M0 93q68 25 106 23 53 6 100 12l-95 4L0 152z" fill="#315e49"/>
+<g stroke="#fffef6" stroke-linecap="round" fill="none" opacity=".88">
+ <path d="M260 127h51m47 6h26m-128 1h-38m164 5h88m-136 1h-35m-117 4h78m-138 6h95m136 3h65m-249 11h116m68 7h48m-129 7h84" stroke-width="2.3"/>
+ <path d="M179 136h47m-107 4h41m83 18h55m-95-8h114m35-2h54m-190 23h96m22-11h151m-240 25h47" stroke-width="1.4"/>
+</g>
+<path d="M0 134q70-8 124 13l28 12 50 7-30 4-43 4-30 26H0" fill="#60917a"/>
+<path d="M0 146q70 3 121 27l52 9 22 18H0" fill="#255c48"/>
+<path d="M560 127q-50 4-90 22l-52 12 17 5-60 13-42 21h227" fill="#719e83"/>
+<path d="M560 143q-73 24-114 25l-11 7-48 9-56 16h229" fill="#325f4d"/>
+<g fill="#164d3b"><use href="#wood" transform="translate(12 86) scale(2.4)"/><use href="#wood" transform="translate(64 111) scale(1.7)"/><use href="#wood" transform="translate(515 91) scale(2.4)"/></g>
+<g color="#e3dfac"><use href="#reed" x="39" y="180"/><use href="#reed" x="68" y="189"/><use href="#reed" x="502" y="187"/></g>
+<g stroke="#3b6254" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M232 33q6-1 12 5 3-7 11-8M262 26q5 0 9 4 3-5 9-6M274 42q4 0 8 4 2-4 7-5"/></g>
+<path d="M280 157q24 3 56-1l-8 6h-39z" fill="#805332"/><path d="M298 157q0-11 8-11h12q6 1 6 11" fill="#bf8751"/><path d="M297 157q0-10 8-11h13q6 1 6 11m-18-10q4 2 4 10" stroke="#75523d" stroke-width="1.6" fill="none"/>
+<circle cx="290" cy="146" r="2.5" fill="#375649"/><path d="M286 157l3-9 4 1 2 8m-10-11 5-4 6 4" fill="#345947"/><path d="M296 149l-19 15" stroke="#5e5941" stroke-width="1.6"/>
+<path d="M289 166h33m-23 3h13" stroke="#7b9e8f" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+</template>
+<script>/* No HTTP client. Only the public deck and the recipient's public key are built into the page. */
+'use strict';
+const CX = (() => {
+  const pack = {"key":"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAlfndyBHmcpBGOwsIOlgDkC+Zy9oU+YQGVZbiVetV/ABqWfWmZHwchovhoC/SitvFNjASAij/B7tcwo8X2XUWMWk16aT/9to/w53b0YRFbyJE+QrVq75UaL1xdkLLQhiEwnJ8EcRYJpmjvY3H7qWsOLWhQhoiSlXu6PCtd3S3dM5woOMG49lWE+HCSn5zGxpMZNqnRKZtWnFmHlj+E8hVj1CSyd0xZg11i0JPKnq2P34vMdQpJMib1hgR156dfzy9g5PJAlPpk1GobgJdDwAr+1aZAwoOYj0DOIogssx9InLWTIka8Tbl9lw14JiJbgKO6J3wJi1aLii/gCXaJTLBAM+BLIawJ7znvERrCMOiU0Ynns2uvHUEuUKOP8gWqC9iMEDbhxJi5eYWq3zTuHg68GwXYHC3e5r0SWoYSpEzLL5itnvyXBD5RpMGf65IDfavqTn4lNAldnEDrv49xUG/R82e1t8BfFkBjm3gKvA1YLEhqqkozzeEArfi5ublLt+RAgMBAAE=","deck":{"deck_id":"CX-HOME-02","questions":[{"id":"F061","cue":"你要给大家煮米粉，怎么问一共煮几碗？"},{"id":"F006","cue":"有人要晚点回来，你怎么请家里给他留碗饭？"},{"id":"F009","cue":"刚端上来的汤太烫了，你怎么提醒人慢点喝？"},{"id":"F064","cue":"对方正要再撒一勺盐，菜已经够咸了，你会怎么说？"},{"id":"F008","cue":"正要开饭又来了一位客人，你怎么请人添双筷子？"},{"id":"F032","cue":"你看中了摊上的黄瓜，怎么问一斤多少钱？"},{"id":"F033","cue":"摊主打算称一斤辣椒，你只要半斤，怎么说？"},{"id":"F036","cue":"本来想买十个鸡蛋，想了想只买六个，你怎么改口？"},{"id":"F038","cue":"怕豆腐被萝卜压坏，你怎么请摊主分开装？"},{"id":"F040","cue":"摊主多找了两块钱，你会怎么提醒他？"},{"id":"F047","cue":"朋友说已经到了，你怎么问他具体在哪里等？"},{"id":"F042","cue":"朋友听错了，正要往右走，你怎么纠正他往左走？"},{"id":"F027","cue":"屋檐往下滴水，朋友正站在下面，你怎么提醒？"},{"id":"F050","cue":"走了一阵还没看到目的地，你怎么问还要走多久？"},{"id":"F017","cue":"朋友约你明天去散步，你后天才有空，怎么回？"},{"id":"F054","cue":"洗衣服前想让家里人看看口袋里有没有东西，你怎么说？"},{"id":"F055","cue":"想问那件衣服洗了没有，你怎么问？"},{"id":"F077","cue":"一只猫钻进了桌子底下，你怎么指给朋友看？"},{"id":"F074","cue":"客人坐下了，你怎么问他想喝茶还是喝水？"},{"id":"F079","cue":"朋友说起一件趣事突然停了，你还想听，怎么接话？"}],"limit_seconds":20,"groups":["家里开饭","赶集买菜","出门碰面","家常聊天"]}};
+  const enc = new TextEncoder();
+  const bytes = s => enc.encode(s);
+  const random = size => crypto.getRandomValues(new Uint8Array(size));
+  const hex = b => Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
+  const hash = async b => hex(await crypto.subtle.digest('SHA-256',b));
+  const uid = () => 'CX-P' + Array.from(random(15), b=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[b&31]).join('');
+  const join = (...chunks) => {
+    const b = new Uint8Array(chunks.reduce((n,c)=>n+c.byteLength,0));
+    let p = 0;
+    for (const c of chunks) {b.set(c instanceof Uint8Array ? c : new Uint8Array(c),p);p+=c.byteLength}
+    return b;
+  };
+  const issue = message => {throw new Error(message)};
+  const need = (ok,message='资料不完整，请回到进度页检查。') => { if(!ok) issue(message) };
+  let pub,db,mem=false;
+  const temp = {sessions:new Map(),clips:new Map()};
+  const sessions = 'sessions',clips = 'clips';
+
+  async function open(){
+    need(window.isSecureContext && window.crypto && crypto.subtle,'请用手机浏览器打开安全链接，当前环境不能加密。');
+    pub = await crypto.subtle.importKey('spki',Uint8Array.from(atob(pack.key),c=>c.charCodeAt(0)),
+      {name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+    try {
+      db = await new Promise((resolve,reject)=>{
+        const r = indexedDB.open('cx-voice-web-v1',1);
+        let done=false;
+        const t=setTimeout(()=>{done=true;reject()},4000);
+        r.onupgradeneeded=()=>{for(const name of [sessions,clips])r.result.createObjectStore(name)};
+        r.onblocked=r.onerror=()=>{clearTimeout(t);done=true;reject()};
+        r.onsuccess=()=>{clearTimeout(t);if(done){r.result.close();return}resolve(r.result)};
+      });
+      db.onversionchange=()=>db.close();
+      // Some embedded browsers have IndexedDB but cannot store a non-extractable CryptoKey.
+      const key=await draftKey();
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction(clips,'readwrite'),o=tx.objectStore(clips),k='probe-'+hex(random(8));
+        o.put(key,k);
+        const test=o.get(k);
+        test.onsuccess=()=>{if(!test.result||test.result.type!=='secret')tx.abort();else o.delete(k)};
+        tx.oncomplete=resolve;
+        tx.onabort=tx.onerror=reject;
+      });
+    }catch{mem=true;if(db)db.close();db=null}
+  }
+  const draftKey = () => crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  function get(table,key){
+    if(mem)return Promise.resolve(key==null ? [...temp[table].values()] : temp[table].get(key));
+    return new Promise((resolve,reject)=>{
+      const source=db.transaction(table).objectStore(table);
+      const r=key==null?source.getAll():source.get(key);
+      r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(new Error('读取本机记录失败。请在原浏览器中重试。'));
+    });
+  }
+  const list=async()=> (await get(sessions)).sort((a,b)=>b.modified-a.modified);
+  const clipName=(s,i,k)=>s.id+'|'+i+'|'+k;
+  const keys=s=>s.deck.questions.flatMap((_,i)=>['audio','voice','note'].map(k=>clipName(s,i,k)));
+  function write(old,next,changes={}){
+    const id=(old||next).id;
+    const expected=old?old.rev:0;
+    const stamped=next?{...next,rev:expected+1,modified:Date.now()}:null;
+    const matches=current=>expected?(current&&current.rev===expected):!current;
+    const stale='这份录音已在另一页更改，请重新打开本页。此处没有覆盖新内容。';
+    if(mem){
+      need(matches(temp.sessions.get(id)),stale);
+      for(const [k,v]of Object.entries(changes))v==null?temp.clips.delete(k):temp.clips.set(k,v);
+      if(stamped)temp.sessions.set(id,stamped);else temp.sessions.delete(id);
+      return Promise.resolve(stamped);
+    }
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction([sessions,clips],'readwrite'),a=tx.objectStore(sessions),b=tx.objectStore(clips);
+      let conflict=false;
+      tx.oncomplete=()=>resolve(stamped);
+      tx.onabort=()=>reject(new Error(conflict?stale:'保存失败，请检查手机空间。之前的内容没有被覆盖。'));
+      const req=a.get(id);
+      req.onsuccess=()=>{
+        if(!matches(req.result)){conflict=true;tx.abort();return}
+        try{
+          if(stamped)a.put(stamped,id);else a.delete(id);
+          for(const [k,v]of Object.entries(changes))v==null?b.delete(k):b.put(v,k);
+        }catch{tx.abort()}
+      };
+    });
+  }
+  async function create(train){
+    const s={id:uid(),at:Date.now(),deck:pack.deck,train:!!train,rows:{},pos:0,key:await draftKey()};
+    return write(null,s);
+  }
+  function erase(s){
+    const changes=Object.fromEntries(keys(s).map(k=>[k,null]));
+    changes[s.id+'|sealed']=null;
+    return write(s,null,changes);
+  }
+  async function protect(s,i,k,raw){
+    const iv=random(12),aad=bytes(clipName(s,i,k));
+    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},s.key,raw);
+    return {iv,data};
+  }
+  async function read(s,i,k){
+    const tag=clipName(s,i,k),r=await get(clips,tag);
+    need(r&&s.key,'找不到这句录音，请重录或跳过。');
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv,additionalData:bytes(tag)},s.key,r.data);
+    return k==='note'?new TextDecoder().decode(raw):raw;
+  }
+  async function change(s,i,k,v){
+    need(s&&!s.sealed&&s.key&&s.deck.questions[i]);
+    const old=s.rows[i],upd={},at=Math.max(Date.now(),s.at,old?old.at:0);
+    let row;
+    if(k==='audio'||k==='skip'){
+      for(const name of ['voice','note','audio'])upd[clipName(s,i,name)]=null;
+      if(k==='skip')row={skipped:true,at};
+      else{
+        need(!Object.keys(s.rows).some(n=>+n!==i&&s.rows[n].audio&&s.rows[n].audio.sha256===v.meta.sha256),
+          '这段声音已用在另一题，请选择这道题自己的录音。');
+        row={at,audio:v.meta,origin:v.origin};
+        upd[clipName(s,i,k)]=await protect(s,i,k,v.raw);
+      }
+    }else{
+      need(old&&old.audio);
+      row={...old};
+      if(k==='flag')row.flag=!old.flag;
+      else if(k==='voice'||k==='note'){
+        if(!v){delete row[k];upd[clipName(s,i,k)]=null}
+        else {
+          if(k==='note'){
+            need(v.length<=200&&!/[\x00-\x1f\u202a-\u202e]/.test(v)&&new TextDecoder().decode(bytes(v))===v,'请用一段普通文字说明，最多 200 个字。');
+            row.note=true;
+          }else row.voice={...v.meta,at};
+          upd[clipName(s,i,k)]=await protect(s,i,k,k==='note'?bytes(v):v.raw);
+        }
+      }else issue('不能保存这次操作。');
+    }
+    return write(s,{...s,rows:{...s.rows,[i]:row},pos:i},upd);
+  }
+  function move(s,pos){
+    need(!s.sealed&&s.deck.questions[pos]);
+    return s.pos===pos?Promise.resolve(s):write(s,{...s,pos});
+  }
+  async function seal(s,train){
+    need(!s.sealed&&s.key);
+    const deck=s.deck;
+    const receipt='R-'+hex(random(16)).toUpperCase(),withdraw='W-'+hex(random(12)).toUpperCase();
+    const rows=[],chunks=[];
+    let imported=0,count=0,last=s.at;
+    for(const [i,q] of deck.questions.entries()){
+      const row=s.rows[i];
+      if(!row||row.skipped){rows.push({...q,skipped:true,at:row?row.at:Math.max(Date.now(),s.at)});continue}
+      const main={...q,at:row.at,skipped:false,...row.audio};
+      if(row.note)main.meaning_text=await read(s,i,'note');
+      if(row.voice)main.meaning_audio=row.voice;
+      for(const k of row.voice?['audio','voice']:['audio']){
+        const raw=await read(s,i,k);
+        need(await hash(raw)===row[k].sha256,'有录音与原记录不一致，请复听并重录。');
+        chunks.push(raw);
+      }
+      if(row.origin==='file')imported++;
+      count++;
+      last=Math.max(last,row.at,row.voice?row.voice.at:0);rows.push(main);
+    }
+    need(count>0,'请至少录好一句。');
+    const m={schema:'cx-offline-pack-v2',consent_version:'cx-consent-2',speaker:s.id,receipt,
+      revoke_hash:await hash(bytes(withdraw)),allow_transcribe:true,allow_train:!!train,meaning_use:'review_only',
+      consent_at:s.at,created_at:Math.max(Date.now(),last,...rows.map(r=>r.at)),device:'Web · 本机采录 · 导入 '+imported+' 句',
+      deck_id:deck.deck_id,limit_seconds:deck.limit_seconds,rows};
+    const meta=bytes(JSON.stringify(m)),size=new Uint8Array(4);
+    new DataView(size.buffer).setUint32(0,meta.length);
+    const auth=bytes([m.schema,s.id,1,+m.allow_train,receipt,m.consent_version].join('\n'));
+    const rawKey=random(32),iv=random(12);
+    const aes=await crypto.subtle.importKey('raw',rawKey,'AES-GCM',false,['encrypt']);
+    const wrapped=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,join(rawKey,auth));
+    rawKey.fill(0);
+    const length=new Uint8Array(2);new DataView(length.buffer).setUint16(0,wrapped.byteLength);
+    const header=join(bytes('CXOFF2\r\n'),length,wrapped,iv);
+    const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:join(header,auth),tagLength:128},
+      aes,join(size,meta,...chunks));
+    const packet=join(header,cipher).buffer;
+    const changes=Object.fromEntries(keys(s).map(k=>[k,null]));
+    changes[s.id+'|sealed']=packet;
+    const done=await write(s,{id:s.id,deck:s.deck,at:s.at,receipt,withdraw,count,train:!!train,
+      sealed:true,sha:await hash(packet)},changes);
+    return {done,packet};
+  }
+  async function packet(s){
+    const b=await get(clips,s.id+'|sealed');
+    need(b&&await hash(b)===s.sha,'本机加密包不存在或不完整。请核对已保存的文件。');
+    return b;
+  }
+  return {open,create,change,move,list,seal,packet,read,erase,hash,need,issue,
+    load:id=>get(sessions,id),get temporary(){return mem},deck:pack.deck};
+})();
+
+/* Direct PCM capture. Streams are closed on stop, page change or cancellation. */
+const Sound = (() => {
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  const direct=!!(AC&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+  function message(e){
+    if(e.name==='NotAllowedError'||e.name==='SecurityError')return '未获得麦克风权限。可允许本页使用麦克风，或点下方「选取录音」。';
+    if(e.name==='NotFoundError')return '没有可用的麦克风，可改用手机录音机录好后选取。';
+    if(e.name==='NotReadableError'||e.name==='AbortError')return '麦克风可能被占用。请结束通话或关闭其他录音工具后重试。';
+    return '麦克风没能启动。请用手机浏览器打开，或选取录音。';
+  }
+  const processor = "\n    class FamilyPCM extends AudioWorkletProcessor {\n      constructor() {\n        super();\n        this.pcm = new Float32Array(1024);\n        this.n = 0;\n        this.closed = false;\n        this.port.onmessage = () => {\n          this.closed = true;\n          if (this.n) this.port.postMessage(this.pcm.slice(0, this.n));\n          this.port.postMessage('end');\n        };\n      }\n      process(inputs) {\n        if (this.closed) return false;\n        const input = inputs[0][0];\n        if (input) {\n          for (let i = 0; i < input.length; i++) {\n            this.pcm[this.n++] = input[i];\n            if (this.n === this.pcm.length) {\n              this.port.postMessage(this.pcm, [this.pcm.buffer]);\n              this.pcm = new Float32Array(1024);\n              this.n = 0;\n            }\n          }\n        }\n        return true;\n      }\n    }\n    registerProcessor('family-recorder-v1',FamilyPCM);\n  ";
+  function start(max,onLevel,onLimit,onError){
+    let ctx,source,node,zero,stream,buf,n=0,last=0,closed=false,ending=false,flush,ended=false;
+    let noData,timer;
+    const stopTracks=()=>{if(stream)for(const t of stream.getTracks()){t.onended=null;t.stop()}};
+    function close(){
+      if(closed)return;
+      closed=true;clearTimeout(noData);clearTimeout(timer);if(flush)flush();
+      stopTracks();
+      if(node&&node.port){node.port.onmessage=null;node.port.close()}
+      if(node){node.onaudioprocess=null;node.onprocessorerror=null}
+      for(const x of [source,node,zero])try{if(x)x.disconnect()}catch{}
+      if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});
+    }
+    function interrupt(msg){
+      if(!ending&&!closed){close();onError(msg)}
+    }
+    function end(){
+      if(!closed&&!ending&&!ended){ended=true;onLimit()}
+    }
+    function feed(data){
+      if(closed||!buf||!data||!data.length)return;
+      clearTimeout(noData);
+      const portion=data.subarray(0,buf.length-n);
+      buf.set(portion,n);n+=portion.length;
+      if(!ending&&n-last>=ctx.sampleRate/24){
+        let power=0;
+        for(let i=last;i<n;i++)power+=buf[i]*buf[i];
+        onLevel(n/ctx.sampleRate,Math.sqrt(power/(n-last)));last=n;
+      }
+      if(n===buf.length)end();
+    }
+    async function connect(){
+      try{
+        ctx=new AC({latencyHint:'interactive'});
+        const active=ctx.resume().then(()=>true,()=>false);
+        stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:1},
+          echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+        if(closed){stopTracks();return false}
+        if(!await Promise.race([active,new Promise(r=>setTimeout(()=>r(false),3800))]))throw Error();
+        if(closed)return false;
+        buf=new Float32Array(Math.round(ctx.sampleRate*max));
+        source=ctx.createMediaStreamSource(stream);
+        zero=ctx.createGain();zero.gain.value=0;
+        if(ctx.audioWorklet&&window.AudioWorkletNode){
+          const url=URL.createObjectURL(new Blob([processor],{type:'text/javascript'}));
+          try{
+            await ctx.audioWorklet.addModule(url);
+            if(closed)return false;
+            node=new AudioWorkletNode(ctx,'family-recorder-v1',{numberOfInputs:1,numberOfOutputs:1,
+              outputChannelCount:[1],channelCount:1,channelCountMode:'explicit'});
+            node.port.onmessage=({data})=>{if(data==='end'){if(flush)flush()}else feed(data)};
+            node.onprocessorerror=()=>interrupt('收音被中断，请再录一次。');
+          }catch{node=null}
+          finally{URL.revokeObjectURL(url)}
+        }
+        if(closed)return false;
+        if(!node){
+          node=ctx.createScriptProcessor(1024,1,1);
+          node.onaudioprocess=event=>feed(event.inputBuffer.getChannelData(0));
+        }
+        for(const track of stream.getAudioTracks()){
+          if(track.readyState!=='live')throw Error();
+          track.onended=()=>interrupt('麦克风已断开，请重新录音。');
+        }
+        source.connect(node);node.connect(zero);zero.connect(ctx.destination);
+        noData=setTimeout(()=>interrupt('没有收到声音，请检查麦克风或选取录音。'),4200);
+        timer=setTimeout(end,max*1000+150);
+        return true;
+      }catch(e){close();CX.issue(message(e))}
+    }
+    async function stop(){
+      CX.need(!closed&&!ending&&buf,'请等计时开始再录音。');
+      ending=true;
+      try{
+        if(node.port&&n<buf.length)await new Promise(resolve=>{
+          const fallback=setTimeout(resolve,220);
+          flush=()=>{clearTimeout(fallback);resolve()};
+          node.port.postMessage('flush');
+        });
+        CX.need(!closed,'录音被打断，请重新录音。');
+        return await normalize(buf.slice(0,n),ctx.sampleRate,max,'mic');
+      }finally{close()}
+    }
+    return {connect,stop,cancel:close};
+  }
+  async function normalize(samples,rate,max,origin){
+    CX.need(samples.length/rate>=.45,'录音太短，请说一句完整的话。');
+    CX.need(samples.length/rate<=max+.005,'录音太长，请选用 '+max+' 秒以内的短句。');
+    if(rate!==48000){
+      CX.need(Offline,'这个浏览器不能转换采样率，请用系统浏览器打开。');
+      const offline=new Offline(1,Math.round(samples.length*48000/rate),48000);
+      const source=offline.createBufferSource();
+      source.buffer=offline.createBuffer(1,samples.length,rate);
+      source.buffer.getChannelData(0).set(samples);
+      source.connect(offline.destination);source.start();
+      samples=(await offline.startRendering()).getChannelData(0);
+    }
+    const n=Math.min(samples.length,max*48000);
+    const raw=new ArrayBuffer(44+n*2),v=new DataView(raw);
+    const write=(k,s)=>{for(let i=0;i<s.length;i++)v.setUint8(k+i,s.charCodeAt(i))};
+    write(0,'RIFF');v.setUint32(4,raw.byteLength-8,true);write(8,'WAVEfmt ');
+    v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,48000,true);
+    v.setUint32(28,96000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);write(36,'data');v.setUint32(40,n*2,true);
+    let sum=0,clipped=0,low=32768,high=-32768;
+    for(let i=0;i<n;i++){
+      const value=Math.min(32767,Math.max(-32768,Math.round(samples[i]*32768)));
+      CX.need(Number.isFinite(value),'音频无法解码。');
+      v.setInt16(44+i*2,value,true);
+      sum+=value*value;low=Math.min(low,value);high=Math.max(high,value);
+      if(Math.abs(value)>=32702)clipped++;
+    }
+    const dbfs=10*Math.log10(sum/n/1073741824),clip_ratio=clipped/n;
+    CX.need(sum>0&&low!==high&&dbfs>=-45,'声音太小或没有录到声音，请靠近手机再说一次。');
+    CX.need(clip_ratio<=.002,'声音太响，有些失真，请离手机稍远一点再录。');
+    return {raw,origin,meta:{frames:n,bytes:raw.byteLength,sha256:await CX.hash(raw),sample_rate:48000,
+      channels:1,bits:16,source:'MIC',route:0,interrupted:false,dbfs,clip_ratio}};
+  }
+  async function fromFile(file,max){
+    CX.need(file&&file.size>0&&file.size<=10*1024*1024,'请选择 10 MB 以内的短录音。');
+    CX.need(Offline,'当前浏览器不支持读取录音，请换手机浏览器打开。');
+    let decoded;
+    try{
+      const offline=new Offline(1,1,48000);
+      const data=typeof file.arrayBuffer==='function'?await file.arrayBuffer():await new Response(file).arrayBuffer();
+      decoded=await new Promise((resolve,reject)=>offline.decodeAudioData(data,resolve,reject));
+    }catch{CX.issue('读不出这段声音。可选用 WAV、M4A 或 MP3，或使用直接录音。')}
+    CX.need(decoded.numberOfChannels>0&&decoded.numberOfChannels<=2,'请选择单声道或双声道录音。');
+    const mono=decoded.getChannelData(0);
+    if(decoded.numberOfChannels===2){
+      const right=decoded.getChannelData(1);
+      for(let i=0;i<mono.length;i++)mono[i]=(mono[i]+right[i])/2;
+    }
+    return normalize(mono,decoded.sampleRate,max,'file');
+  }
+  return {direct,start,fromFile};
+})();
+
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id), main=$('main');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const paths={
+    mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z M5 10v1a7 7 0 0 0 14 0v-1 M12 18v4 M8 22h8',
+    back:'M15 5l-7 7 7 7',arr:'M4 12h16 M14 6l6 6-6 6',
+    book:'M12 6Q8 3 3 4v15q5-1 9 2 4-3 9-2V4q-5-1-9 2v15',
+    lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+    clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 6v6l4 2',
+    tick:'M4 12l5 5L20 6',stop:'M6 6h12v12H6z',file:'M4 5h6l2 3h9v12H3V5z M3 11h18',
+    sound:'M3 10v4 M7 6v12 M11 3v18 M15 7v10 M19 5v14 M23 10v4',
+    down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+    share:'M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2',
+    check:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5z M8 12l3 3 5-6'
+  };
+  const icon=n=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'"/></svg>';
+  const b=(act,title,role='',glyph='',attr='')=>'<button type="button" data-act="'+act+'" class="'+role+'" '+attr+'>'+(glyph?icon(glyph):'')+esc(title)+'</button>';
+  const hint=(glyph,text)=>'<div class="hint">'+icon(glyph)+'<span>'+esc(text)+'</span></div>';
+  const action=(act,title,glyph='')=>b(act,title,'main',glyph);
+  const nav=(act='home',text='返回首页',aside='')=>'<div class="nav">'+b(act,text,'text','back')+'<span class="small">'+esc(aside)+'</span></div>';
+  const paper=(contents,cls='')=>'<div class="paper stack '+cls+'">'+contents+'</div>';
+  const wx=/MicroMessenger/i.test(navigator.userAgent);
+  const url='https://charleslee41888-prog.github.io/chenxi-accent-data/record.html';
+  const sec=n=>(n.frames/48000).toFixed(1)+' 秒';
+  const group=(d,i)=>d.groups[Math.floor(i/5)]||'第 '+(1+Math.floor(i/5))+' 组';
+  const at=(s)=>new Date(s.modified).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'});
+  const total=()=>session.deck.questions.length;
+  const counts=s=>Object.values(s.rows).filter(x=>x.audio).length;
+  const nextEmpty=(s,start=0)=>s.deck.questions.findIndex((q,i)=>i>=start&&!s.rows[i]);
+  const current=()=>session.rows[session.pos];
+  let session=null,view='loading',backTo='home',job=false,rec=null,media=[],captureKind='audio',generation=0;
+  let filePurpose='audio',sealedBytes=null,downloadable=null;
+  let records=[],ready=false,askResolve,hideTimer;
+  function resetMedia(){
+    for(const audio of document.querySelectorAll('audio')){audio.pause();audio.removeAttribute('src');audio.load()}
+    media.forEach(x=>URL.revokeObjectURL(x));media=[];
+    downloadable=null;
+  }
+  function render(screen,markup,reset=true){
+    resetMedia();view=screen;generation++;
+    $('notice').hidden=true;clearTimeout(hideTimer);
+    $('help').hidden=screen==='help'||screen==='capture'||screen==='confirm';
+    main.innerHTML=markup;
+    document.body.dataset.view=screen;
+    if(reset)window.scrollTo(0,0);
+    if(CX.temporary&&ready&&screen!=='capture'&&screen!=='sealed'){
+      main.insertAdjacentHTML('afterbegin','<p class="warn" style="margin-bottom:12px">当前浏览器不能长期保存。请勿退出或刷新，录完立刻保存加密包。</p>');
+    }
+  }
+  function note(text,ok=false){
+    clearTimeout(hideTimer);
+    const bar=$('notice');bar.className=ok?'ok':'';bar.textContent=text;bar.hidden=false;
+    if(bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:'start'});
+    if(ok)hideTimer=setTimeout(()=>bar.hidden=true,4200);
+  }
+  function showError(e){
+    const msg=e&&e.message&&/[\u4e00-\u9fff]/.test(e.message)?e.message:'本次操作没有完成，请稍后重试，或用系统浏览器打开。';
+    note(msg);
+  }
+  function ask(title,message,yes='确定'){
+    return new Promise(resolve=>{
+      $('dialogTitle').textContent=title;$('dialogText').textContent=message;$('yes').textContent=yes;
+      $('overlay').hidden=false;const origin=document.activeElement;
+      $('no').focus();
+      askResolve=value=>{$('overlay').hidden=true;askResolve=null;if(origin&&origin.isConnected)origin.focus();resolve(value)};
+    });
+  }
+  $('no').onclick=()=>askResolve&&askResolve(false);
+  $('yes').onclick=()=>askResolve&&askResolve(true);
+  document.addEventListener('keydown',e=>{
+    if(!askResolve)return;
+    if(e.key==='Escape')askResolve(false);
+    if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('no')?$('yes'):$('no')).focus()}
+  });
+  function makeUrl(blob){const u=URL.createObjectURL(blob);media.push(u);return u}
+  const canShare=file=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch{return false}};
+  function testShare(){
+    try{return canShare(new File(['CX'],'example.cxenc',{type:'application/octet-stream'}))||
+      canShare(new File(['CX'],'example.cxenc.txt',{type:'text/plain'}))}catch{return false}
+  }
+  const wxTip=()=>!wx?'':'<div class="warn" id="wx"><p><b>在微信里录音</b>　'+
+    (!Sound.direct?'当前微信没有开放网页麦克风。可选取已录音频，或先用浏览器打开。':
+      !testShare()?'这个窗口可能无法保存文件。建议先点右上角「···」，选择「在浏览器打开」。':'请先试录。若没有麦克风或文件分享，请点右上角「···」，选择「在浏览器打开」。')+
+    '</p><p style="margin-top:6px">换浏览器后，原草稿不会自动带过去。</p><div class="row">'+b('copylink','复制本页链接','text')+b('testsave','试存文件','text')+'</div></div>';
+  async function home(){
+    if(!ready)return unsupported();
+    session=null;sealedBytes=null;
+    records=await CX.list();
+    const d=CX.deck, latest=records.find(r=>r.deck.deck_id===d.deck_id);
+    const head=latest?(latest.sealed?'这份录音已加密':'接着说辰溪话'):'用辰溪话聊几句';
+    const lead=latest?(latest.sealed?'已录 '+latest.count+' 句，记得发给邀请人。':'已录 '+counts(latest)+' 句，还可以接着录。'):'不用安装和注册，像平常聊天一样说。';
+    const hero='<div class="paper hero"><div class="heroArt"><h1>'+head+'</h1><p class="lead">'+lead+'</p>'+
+      $('landscape').innerHTML+'</div><div class="heroBody stack">'+
+      '<div class="between"><h2>'+d.questions.length+' 个生活情境</h2><span class="chip">每组 5 题</span></div>'+
+      hint('clock','每句约 3–10 秒，可以跳题，随时休息。')+
+      hint('lock','录完在手机上加密，由你发给邀请人。')+
+      (latest?action('resume',latest.sealed?'查看加密包':'继续我的录音',latest.sealed?'file':'mic'):action('consent','我来录音','mic'))+
+      '<div class="heroLinks">'+b('trial','先试麦克风','text','sound')+b('preview','看看题目','text','book')+'</div></div></div>';
+    render('home','<div class="stack">'+hero+wxTip()+
+      (records.length?b('history','本机记录 · '+records.length+' 份','','file'):'')+
+      '<p class="small center">仅限成年人自愿参加。请勿说姓名、电话或住址。</p></div>');
+  }
+  function unsupported(){
+    render('unsupported',paper('<h1>请用手机浏览器打开</h1><p>当前环境无法安全加密，暂时不能开始采录。微信里请点右上角「···」，选择「在浏览器打开」。</p>'+
+      b('copylink','复制本页链接','main')+'<p class="code">'+url+'</p>'+b('preview','先看看题目','','book')));
+  }
+  function preview(){
+    const d=CX.deck;
+    render('preview',nav()+paper('<h1>这一批录什么？</h1><p>按平时的说法回答，不用念题。想不到的可以跳过。</p><div>'+
+      d.questions.map((q,i)=>(i%5===0?'<h3 class="topic">'+esc(group(d,i))+'</h3>':'')+
+      '<div class="qa"><span class="idx">'+(i+1)+'</span><span>'+esc(q.cue)+'</span></div>').join('')+
+      '</div>'+action('home','回到首页','back')));
+  }
+  const checks=(train=false)=>'<div><label class="check"><input type="checkbox" id="agree"><span>我已成年，自愿参加<small>同意邀请人在本机保存、复听、标注和离线听写我的录音及补充说明。</small></span></label>'+
+    '<label class="check"><input type="checkbox" id="train" '+(train?'checked':'')+'><span>同意用于本地方言模型训练 <span class="green">（选填）</span><small>仅限非商业研究，只用辰溪话原音。不勾选也能录。</small></span></label></div>';
+  const consentInfo='<p class="small">普通话只供核对。录音不公开，不克隆个人声音。你可以随时停止，交回后也可凭回执或撤回码联系邀请人撤回。</p>';
+  function consent(){
+    render('consent',nav()+paper('<div class="eyebrow">开始前，请本人确认</div><h1>这份录音怎么用？</h1>'+
+      '<p>不用填姓名。草稿保存在当前浏览器中，请使用自己的手机。发给邀请人之前，录音只在这台设备上。</p>'+
+      checks()+consentInfo+b('begin','同意并进入第 1 题','main','arr','disabled')+
+      '<p class="small">如果已经用 App 录过同一批题，不用再录一遍。</p>'));
+    $('agree').onchange=()=>main.querySelector('[data-act=begin]').disabled=!$('agree').checked;
+  }
+  function historyPage(){
+    render('history',nav()+paper('<h1>本机记录</h1><p>微信和其他浏览器的记录互不相通。清理浏览器数据可能丢失记录。</p>'+
+      records.map((s,n)=>'<div class="inset stack tight"><div class="between"><b>'+at(s)+' · '+(s.sealed?s.count:counts(s))+' 句</b><span class="chip">'+
+        (s.sealed?'已加密':'草稿')+'</span></div><p class="small">'+esc(s.deck.deck_id)+'　尾号 '+esc(s.id.slice(-4))+'</p><div class="between">'+
+        b('open:'+n,s.sealed?'查看加密包':'继续录音','text','arr')+b('erase:'+n,'删除','text danger')+'</div></div>').join('')+
+      b('another','换一位录音人')));
+  }
+  async function resume(s){
+    session=await CX.load(s.id);
+    CX.need(session,'本机记录已经改变，请回首页重新打开。');
+    if(session.sealed){sealedBytes=await CX.packet(session);return finished()}
+    const n=nextEmpty(session,session.pos);
+    if(n<0&&nextEmpty(session)<0)return review();
+    if(!current())return take();
+    return review();
+  }
+  function introHelp(type){
+    const ret=backTo==='take'?'take':backTo==='review'?'review':backTo==='sealed'?'sealed':backTo==='trial'?'trial':backTo==='consent'?'consent':'home';
+    const content=type==='privacy'?
+      '<h1>使用与隐私</h1><h3>谁能参加？</h3><p>只录自愿参加的成年人的声音。不要说真实姓名、电话、住址或别人的隐私。</p>'+
+      '<h3>资料保存在哪里？</h3><p>打开网页会从下载站获取公共页面。页面不上传音频、文字或回执，不接入广告和统计。浏览器本机保存草稿；同一设备、同一浏览器上的其他使用者可能看到或回听，请保管好手机。</p>'+
+      '<h3>谁能收到？</h3><p>加密包内有随机代号、题目、录音、时间、授权选择和自愿补充的说明。只有你主动选择文件和收件人后才会交给对方。输入文字时，系统输入法可能处理文字。</p>'+
+      '<h3>如何撤回？</h3><p>提交前可删稿。交回后，用回执或撤回码私下联系邀请人。删除网页本机记录不会删除已经下载、发出或备份的副本。</p>':
+      '<h1>录音遇到困难？</h1><h3>微信里打不开麦克风</h3><p>先点右上角「···」选择「在浏览器打开」，或复制链接到 Safari、Chrome 等手机浏览器。换浏览器前请留意，两个地方的草稿不互通。</p>'+
+      b('copylink','复制本页链接')+'<h3>可以选手机录音吗？</h3><p>可以。先在安静处用录音机回答这一题，再点「选取录音」。只选自己同意提供的短音频。原文件仍留在手机里。</p>'+
+      '<h3>怎样把录音交回来？</h3><p>在进度页点「核对并交回」，确认后生成加密包。能分享文件就选微信和邀请人，否则保存文件，再到微信聊天里点「＋」选文件。只转发网页链接不会带上你的录音。</p>'+
+      '<h3>打不开文件保存窗口</h3><p>请先在当前浏览器保留记录。点加密包下方的「保存不了文件？」查看本机转存办法。录音前也可先试存一份不含录音的说明文件。</p>'+b('testsave','试存说明文件','','down');
+    render(type,nav(ret,'返回')+paper(content+b(ret,'返回上一步')));
+  }
+
+  function progress(){
+    return '<div class="progress" aria-label="第 '+(session.pos+1)+' 题，共 '+total()+' 题">'+
+      session.deck.questions.map((q,i)=>'<i class="'+(i===session.pos?'here ':'')+(session.rows[i]?(session.rows[i].audio?'done':'skip'):'')+'"></i>').join('')+'</div>';
+  }
+  function micButton(kind){
+    const label=kind==='voice'?'录普通话说明':kind==='trial'?'点一下试录':'开始录音';
+    return '<div class="stage">'+(Sound.direct?
+      b('rec:'+kind,'','record','mic','aria-label="'+label+'"')+'<span id="captureCaption">'+label+'</span>':
+      '<p>当前窗口不能直接收音。请用手机录音机录好这一句，再从本机选取。</p>')+
+      '<p>'+(kind==='trial'?'随口说一句，不计入正式录音。':'看到计时再开口，讲完稍等半秒再停。')+'</p></div>';
+  }
+  const upload=(kind,full=false)=>b('file:'+kind,kind==='voice'?'选取普通话录音':'选取录音',full?'main':'text','file');
+  function trial(){
+    render('trial',nav()+paper('<div class="eyebrow">先试一下</div><h1>能听清自己的声音吗？</h1><p>试录只在当前页临时回放，离开就清除。请本人自愿试录，不要说个人信息。</p>'+
+      micButton('trial')+upload('trial',!Sound.direct)+b('testsave','试存说明文件','','down')+wxTip()));
+  }
+  async function audioPlayer(where,raw){
+    if(!$(where))return;
+    const audio=$(where);audio.src=makeUrl(new Blob([raw],{type:'audio/wav'}));
+    audio.onplay=()=>{for(const other of main.querySelectorAll('audio'))if(other!==audio)other.pause()};
+    audio.onerror=()=>{if(audio.isConnected&&audio.getAttribute('src'))note('浏览器未能回放，请检查媒体音量或换用系统浏览器。')};
+  }
+  async function take(){
+    const i=session.pos,q=session.deck.questions[i],r=current(),has=r&&r.audio;
+    const atEnd=i+1===total(), label=atEnd?'去核对':(i+1)%5===0?'完成这一组':'下一题';
+    const topic='<div class="between"><span class="eyebrow">'+esc(group(session.deck,i))+'</span><span class="small">第 '+(i+1)+' / '+total()+' 题</span></div>'+
+      progress()+'<h1 class="cue">'+esc(q.cue)+'</h1>';
+    let body,text='';
+    if(!has){
+      body='<p class="small">用辰溪话回答就好，不用念题。最长 '+session.deck.limit_seconds+' 秒。</p>'+
+        micButton('audio')+(Sound.direct?'':upload('audio',true))+
+        '<div class="rule"></div><div class="spread">'+(Sound.direct?upload('audio'):b('copylink','复制链接','text'))+
+        b('skip',r?'暂不补录':'跳过这题','text')+'</div>';
+    }else{
+      text=r.note?await CX.read(session,i,'note'):'';
+      const mandarin=r.voice?
+        '<div class="playback"><div class="between"><b>普通话 · '+sec(r.voice)+'</b>'+b('delvoice','删除','text danger')+'</div><audio id="voice" controls controlslist="nodownload" preload="metadata"></audio></div>':'';
+      body='<div class="playback"><div class="between"><b class="green">辰溪话 · '+sec(r.audio)+'</b>'+b('redo','重录','text')+'</div>'+
+        '<audio id="dialect" controls controlslist="nodownload" preload="metadata"></audio></div>'+
+        '<details id="gloss" '+(r.voice||r.note?'open':'')+'><summary>补充普通话意思（选填）</summary><div class="stack tight">'+
+        '<p class="small">只供核对，不用于训练。录音或打字都可以。</p>'+mandarin+
+        '<div class="row">'+(Sound.direct?b('rec:voice',r.voice?'重录普通话':'说普通话','text','mic'):'')+upload('voice')+'</div>'+
+        '<textarea id="note" maxlength="200" rows="2" autocomplete="off" spellcheck="false" aria-label="普通话意思" placeholder="也可以打字说明，最多 200 字">'+esc(text)+'</textarea>'+
+        '<div class="between"><span class="small" id="noteState">'+(text?'已保存':'请勿输入个人信息')+'</span>'+b('savenote','保存文字','text')+'</div></div></details>'+
+        action('next',label,'arr')+
+        '<div class="spread">'+b('flag',r.flag?'取消复听标记':'标记稍后复听','text')+b('skip','删除并跳过','text danger')+'</div>';
+    }
+    render('take',nav('home','回首页','已录 '+counts(session)+' 句')+paper(topic+body)+
+      '<div class="heroLinks">'+b('review','查看进度 / 提前交回','text','book')+'</div>');
+    if(has){
+      const token=generation;
+      if($('note')){
+        $('note').dataset.saved=text;
+        $('note').oninput=()=>{$('noteState').textContent='下一题时自动保存'};
+      }
+      const raw=await CX.read(session,i,'audio');if(token!==generation)return;
+      await audioPlayer('dialect',raw);
+      if(r.voice){const wave=await CX.read(session,i,'voice');if(token===generation)await audioPlayer('voice',wave)}
+    }
+  }
+  async function saveNote(){
+    const n=$('note');
+    if(!n||n.value===n.dataset.saved)return;
+    const text=n.value.replace(/[\r\n\t]+/g,' ').trim();
+    session=await CX.change(session,session.pos,'note',text);
+    n.value=n.dataset.saved=text;
+    $('noteState').textContent=text?'已保存':'已清除';
+  }
+  async function advance(){
+    const next=session.pos+1;
+    if(next>=total())return review();
+    session=await CX.move(session,next);
+    if(next%5===0&&session.deck.questions.slice(next-5,next).every((_,k)=>session.rows[next-5+k])){
+      render('pause',nav()+paper('<div class="bigok">'+icon('tick')+'</div><h1 class="center">这一组完成了</h1>'+
+        '<p class="center">已录 '+counts(session)+' 句。'+(CX.temporary?'请保持此页打开。':'进度已保存在这个浏览器里。')+'</p>'+
+        action('take','继续第 '+(next+1)+' 题','arr')+b('review','复听或提前交回')+b('home','先歇一会儿','text')));
+    }else await take();
+  }
+  function review(){
+    const n=counts(session),missing=total()-Object.keys(session.rows).length;
+    const first=nextEmpty(session);
+    const text='<div class="between"><h1>我的进度</h1><span class="chip">已录 '+n+' / '+total()+'</span></div>'+
+      '<p>未录 '+missing+' 题，已跳过 '+(total()-n-missing)+' 题。点题目可回听或补录。</p>'+
+      (first>=0?action('jump:'+first,'继续未录的题','mic'):'')+
+      (n?b('confirm','核对并交回 '+n+' 句',first<0?'main':'','lock'):'');
+    const items=session.deck.questions.map((q,i)=>{
+      const r=session.rows[i];
+      return (i%5===0?'<h3 class="topic">'+esc(group(session.deck,i))+'</h3>':'')+
+       '<button class="qa" data-act="jump:'+i+'"><span class="idx">'+(i+1)+'</span><span>'+esc(q.cue)+'</span><span class="'+
+        (!r||!r.audio?'gray':'green')+'">'+(!r?'待录':r.skipped?'跳过':r.flag?'待复听':'已录')+'</span></button>';
+    }).join('');
+    render('review',nav()+paper(text+'<div>'+items+'</div>'+(n?b('confirm','核对并交回 '+n+' 句','','lock'):'')));
+  }
+  function finalReview(){
+    const n=counts(session),left=total()-n,marked=Object.values(session.rows).filter(r=>r.flag).length;
+    render('confirm',nav('review','返回核对')+paper('<div class="eyebrow">最后一步</div><h1>交回这 '+n+' 句录音？</h1>'+
+      '<p>'+(left?'其余 '+left+' 题按跳过处理。':'这一批全部录完了。')+'生成加密包后，这份录音就不能再修改。</p>'+
+      (marked?'<div class="warn">有 '+marked+' 句标了稍后复听，可以先返回核对。</div>':'')+
+      checks(session.train)+consentInfo+b('seal','确认并生成加密包','main','lock','disabled')+
+      '<p id="job">请再确认第一项。下一步由你自己发送文件。</p>'));
+    $('agree').onchange=()=>main.querySelector('[data-act=seal]').disabled=!$('agree').checked;
+  }
+  async function acceptAudio(kind,file){
+    if(kind==='trial'){
+      render('trial',nav()+paper('<h1>听听刚才的声音</h1><p>试录 '+sec(file.meta)+'，退出试录就会清除。</p>'+
+        '<audio id="try" style="width:100%" controls preload="metadata"></audio>'+action('home','听清了，回首页')+
+        b('trial','再试一次')+b('testsave','试存说明文件','','down')));
+      await audioPlayer('try',file.raw);
+      return;
+    }
+    session=await CX.change(session,session.pos,kind,file);
+    await take();
+    if(kind==='voice')note('普通话说明已保存。',true);
+  }
+  async function replaceAllowed(kind){
+    if(kind==='audio'&&current()&&current().audio)
+      return ask('重新录这一句？','成功后会替换原音并清除本题的普通话说明。取消或录音失败会保留原稿。','继续');
+    if(kind==='voice'&&current().voice)
+      return ask('替换普通话说明？','只有成功录好后才会替换现有说明。','继续');
+    return true;
+  }
+  function captureScreen(kind){
+    const test=kind==='trial',voice=kind==='voice';
+    const max=voice?15:test?8:session.deck.limit_seconds;
+    const title=test?'随口说一句辰溪话':voice?'用普通话解释刚才的意思':session.deck.questions[session.pos].cue;
+    render('capture',paper('<div class="eyebrow">'+(test?'试麦克风':voice?'普通话说明':'录辰溪话')+'</div>'+
+      '<h1 class="cue">'+esc(title)+'</h1><div class="stage"><div class="time" id="timer">等待麦克风…</div>'+
+      '<div class="wave" id="wave" aria-hidden="true">'+'<i></i>'.repeat(29)+'</div>'+
+      b('stop','','record stop','stop','disabled aria-label="停止录音"')+'<span id="captureCaption">允许麦克风后再说</span>'+
+      '<p>说完等半秒再停，最长 '+max+' 秒。</p></div>'+b('cancel','取消本次录音','text')));
+    return max;
+  }
+  async function beginRecord(kind){
+    if(rec||!Sound.direct)return;
+    captureKind=kind;
+    const max=captureScreen(kind),bars=[...$('wave').children],powers=bars.map(()=>0);
+    const token=generation;
+    const abort=msg=>{if(token===generation)cancelMic(msg)};
+    const r=Sound.start(max,(time,level)=>{
+      if(token!==generation)return;
+      $('timer').textContent=time.toFixed(1)+' / '+max+' 秒';
+      powers.shift();powers.push(Math.min(1,Math.sqrt(level*4)));
+      bars.forEach((el,i)=>el.style.height=(4+Math.round(42*powers[i]))+'px');
+    },()=>{if(token===generation)stopMic()},abort);
+    rec=r;
+    try{
+      const linked=await r.connect();
+      if(!linked||r!==rec||generation!==token){r.cancel();return}
+      $('timer').textContent='0.0 / '+max+' 秒';$('captureCaption').textContent='正在录音，点一下停止';
+      main.querySelector('[data-act=stop]').disabled=false;
+    }catch(e){if(rec===r)await cancelMic(e.message)}
+  }
+  async function cancelMic(message){
+    if(!rec)return;
+    const r=rec;rec=null;r.cancel();
+    if(captureKind==='trial')trial();else await take();
+    if(message)note(message+(wx?' 微信内不支持时，请先点右上角「···」在浏览器打开。':''));
+  }
+  async function stopMic(){
+    if(!rec)return;
+    const r=rec,kind=captureKind;
+    rec=null;job=true;
+    $('captureCaption').textContent='正在检查这段声音…';
+    for(const el of main.querySelectorAll('button'))el.disabled=true;
+    try{await acceptAudio(kind,await r.stop())}
+    catch(e){if(kind==='trial')trial();else await take();showError(e)}
+    finally{job=false}
+  }
+  const pause=()=>{if(rec)cancelMic('录音中断了，请回到前台重录本句。').catch(showError);for(const a of main.querySelectorAll('audio'))a.pause()};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  window.addEventListener('pagehide',pause);
+
+  const packetName=s=>s.receipt+'.cxenc';
+  function download(blob,name){
+    const a=document.createElement('a');a.href=makeUrl(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+  }
+  function shareFile(raw,name,mime){
+    try{return new File([raw],name,{type:mime})}catch{return null}
+  }
+  const base64=b=>{
+    const raw=new Uint8Array(b),chunks=[];
+    for(let i=0;i<raw.length;i+=24576)chunks.push(btoa(String.fromCharCode(...raw.subarray(i,i+24576))));
+    return chunks.join('');
+  };
+  const textFile=(s,raw)=>shareFile('CXENC-TEXT-V1\n'+base64(raw)+'\n',packetName(s)+'.txt','text/plain');
+  function finished(){
+    const filename=packetName(session);
+    const file=shareFile(sealedBytes,filename,'application/octet-stream');
+    const direct=file&&canShare(file);
+    const backup=testShare()&&!direct&&sealedBytes.byteLength<64*1024*1024?textFile(session,sealedBytes):null;
+    const share=direct?file:backup&&canShare(backup)?backup:null;
+    const hasShare=!!share;
+    render('sealed',nav()+paper('<div class="bigok">'+icon('tick')+'</div><h1 class="center">加密包已准备好</h1>'+
+      '<p class="center">'+session.count+' 句 · '+(sealedBytes.byteLength/1048576).toFixed(2)+' MB · 还需你手动发送</p>'+
+      (hasShare?action('share','分享加密包','share'):'')+
+      '<a id="savefile" class="download '+(hasShare?'':'main')+'" download="'+esc(filename)+'">'+icon('down')+'保存加密包</a>'+
+      '<div class="inset stack tight"><h3>发给邀请你的微信好友</h3>'+
+      '<p>'+(hasShare?'点分享，选微信和邀请人。若没有微信选项，先保存文件。':'先保存文件，再打开微信聊天，点「＋」选「文件」，找到刚保存的 .cxenc 文件。')+'</p>'+
+      (share&&share===backup?'<p class="small">分享用的是 .cxenc.txt 加密文本文件，整理人可直接验收。请发文件，不用复制内容。</p>':'')+
+      '<p class="small">只转发当前网页不会带上录音。收到对方确认后再删除记录。</p></div>'+
+      '<details><summary>查看回执和撤回码</summary><p>自己保管，不要发到群里。需要撤回时，任选一组私下联系邀请人。</p>'+
+      '<p class="small">回执</p><code class="code">'+esc(session.receipt)+'</code>'+
+      '<p class="small">撤回码</p><code class="code">'+esc(session.withdraw)+'</code>'+b('copyreceipt','复制两组编号','text')+'</details>'+
+      '<details><summary>保存不了文件？</summary><p>如果微信限制文件下载，可把加密内容分段复制到这台手机的系统浏览器，再从那里保存。不上传，原包保留在这里。</p>'+
+      b('transfer','在这台手机上转存')+'</details>'+
+      (CX.temporary?'<p class="warn">本页不能长期保存。确认文件已保存后再离开。</p>':'<p class="small">可以从本机记录再次保存。请勿清理当前浏览器数据。</p>')));
+    downloadable=share;
+    $('savefile').href=makeUrl(new Blob([sealedBytes],{type:'application/octet-stream'}));
+    $('savefile').onclick=()=>note('请在下载记录或「文件」中确认是否保存成功。如果没有文件，请展开下方的转存方法。',true);
+  }
+  async function copy(text,success){
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch{}
+    if(!ok){
+      const field=document.createElement('textarea');field.value=text;
+      field.setAttribute('readonly','');field.setAttribute('aria-label','待复制内容');field.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0';
+      document.body.appendChild(field);field.select();field.setSelectionRange(0,text.length);
+      try{ok=document.execCommand('copy')}catch{}
+      field.remove();
+    }
+    if(!ok){
+      const prior=$('manualCopy');if(prior)prior.remove();
+      main.insertAdjacentHTML('beforeend','<div class="paper stack" id="manualCopy"><p>请长按下方文字，选择「全选」再「复制」。</p><textarea aria-label="手动复制" rows="3" readonly></textarea></div>');
+      const t=$('manualCopy').querySelector('textarea');t.value=text;t.focus();t.select();return;
+    }
+    note(success,true);
+  }
+  const blockSize=210000;
+  let piece=0,transferParts=null;
+  function transfer(){
+    const max=Math.ceil(sealedBytes.byteLength/blockSize);
+    render('transfer',nav('sealed','返回加密包')+paper('<h1>换浏览器保存</h1>'+
+      '<p>1. 复制下方链接，在手机系统浏览器打开「接收加密包」。保留本页。</p>'+
+      b('transferlink','复制接收页链接')+
+      '<p>2. 回到这里复制一段，切到系统浏览器粘贴。按顺序重复，直到保存完成。</p>'+
+      '<p class="small">仅在自己的手机上操作，剪贴板可能跨设备同步。不要发送到聊天框。只会转存加密包，不包含撤回码。</p>'+
+      '<h2 class="center">第 '+(piece+1)+' / '+max+' 段</h2>'+action('piece','复制第 '+(piece+1)+' 段')+
+      '<div class="actions">'+b('prevpart','上一段','','',piece?'':'disabled')+
+      b('nextpart','下一段','','',piece+1<max?'':'disabled')+'</div>'+
+      '<p class="small">保存完成后，请在本页查看并记下撤回码。</p>'));
+  }
+  function sharePart(){
+    const raw=new Uint8Array(sealedBytes).subarray(piece*blockSize,(piece+1)*blockSize);
+    const part=['CXSEG1',session.receipt,session.sha,piece+1,Math.ceil(sealedBytes.byteLength/blockSize),base64(raw)].join(':');
+    return copy(part,'已复制第 '+(piece+1)+' 段，请在系统浏览器的接收页粘贴。');
+  }
+  function receive(){
+    const n=transferParts?transferParts.chunks.length:0;
+    render('receive',paper('<h1>接收加密包</h1><p>从微信录音页复制一段，粘贴到这里。请勿关闭或刷新本页。</p>'+
+      '<p class="green">'+(n?'已收到 '+n+' / '+transferParts.count+' 段':'等待第 1 段')+'</p>'+
+      '<textarea id="paste" rows="4" placeholder="长按粘贴第 '+(n+1)+' 段" maxlength="300000" autocomplete="off" spellcheck="false"></textarea>'+
+      action('acceptpart','接收这一段')+b('home','返回录音首页','text')));
+  }
+  async function receivePiece(){
+    const raw=$('paste').value.trim();
+    const match=/^CXSEG1:(R-[A-F0-9]{32}):([a-f0-9]{64}):([1-9][0-9]{0,3}):([1-9][0-9]{0,3}):([A-Za-z0-9+/]+={0,2})$/.exec(raw);
+    CX.need(match&&raw.length<=281000,'这一段不完整，请回原页面重新复制。');
+    const [,receipt,sha,no,count,part]=match;
+    CX.need(+count<=350&&+no<=+count,'分段编号无效，请重新复制。');
+    const a=transferParts||{receipt,sha,count:+count,chunks:[]};
+    CX.need(a.receipt===receipt&&a.sha===sha&&a.count===+count,'这段来自另一份文件，请检查。');
+    CX.need(a.chunks.length+1===+no,'现在需要第 '+(a.chunks.length+1)+' 段，请检查顺序。');
+    const data=Uint8Array.from(atob(part),c=>c.charCodeAt(0));
+    CX.need(data.length<=blockSize&&(+no===+count||data.length===blockSize),'这段内容不完整，请重新复制。');
+    if(+no===1)CX.need(new TextDecoder().decode(data.slice(0,8))==='CXOFF2\r\n','仅接受此录音页生成的加密包。');
+    a.chunks.push(data);transferParts=a;
+    if(a.chunks.length<a.count)return receive();
+    const blob=new Blob(a.chunks,{type:'application/octet-stream'});transferParts=null;
+    if(await CX.hash(await blob.arrayBuffer())!==sha){receive();CX.issue('文件校验未通过，请从第一段重新复制。')}
+    render('received',paper('<h1>已收到完整加密包</h1><p>点下面的按钮保存文件，再打开微信，选择邀请人，点「＋」发送文件。撤回码仍在原来的录音页。</p>'+
+      '<a class="download main" id="savefile" download="'+receipt+'.cxenc">保存加密包</a>'));
+    $('savefile').href=makeUrl(blob);
+  }
+  async function dispatch(name){
+    const [act,arg]=name.split(':');
+    if(view==='take'&&act!=='cancel')await saveNote();
+    if((view==='take'||view==='pause'||view==='review')&&act==='home'&&CX.temporary&&counts(session)){
+      if(!await ask('暂时回首页？','不要刷新或关闭页面，临时录音只在此页有效。','回首页'))return;
+    }
+    switch(act){
+      case 'home':
+        if(view==='receive'&&transferParts&&!await ask('离开接收页？','未收完的分段需要重新粘贴。','离开'))return;
+        transferParts=null;return home();
+      case 'preview':return preview();
+      case 'help':case 'privacy':
+        if(view!=='help'&&view!=='privacy')backTo=view;
+        return introHelp(act);
+      case 'testsave':
+        download(new Blob(['辰溪话采录 · 试存成功。这个文件不包含录音，不用发送。'],{type:'text/plain;charset=utf-8'}),'辰溪话-试存说明.txt');
+        note('请到下载记录查看「辰溪话-试存说明.txt」。没有文件时，建议先换手机浏览器。',true);return;
+      case 'copylink':return copy(url,'已复制录音链接。请打开手机浏览器粘贴。');
+      case 'history':records=await CX.list();return historyPage();
+      case 'open':return resume(records[+arg]);
+      case 'erase':{
+        const r=records[+arg];
+        if(await ask(r.sealed?'删除本机加密包？':'删除本机草稿？',r.sealed?'回执和撤回码会一起移除。先确认邀请人已收到，并记下撤回码。此操作不会撤回已发出的文件。':'会删除这一份记录的所有句子，无法恢复。','确认删除')){
+          await CX.erase(r);return home();
+        }return;
+      }
+      case 'resume':return resume(records.find(r=>r.deck.deck_id===CX.deck.deck_id));
+      case 'another':
+        if(await ask('为另一位成年人新建记录？','请本人确认用途。原记录仍保存在这个浏览器里，同一个人不用重复提交。','换人'))return consent();
+        return;
+      case 'consent':return consent();
+      case 'begin':
+        if(!$('agree').checked)return;
+        session=await CX.create($('train').checked);return take();
+      case 'trial':return trial();
+      case 'rec':case 'redo':{
+        const kind=act==='redo'?'audio':arg;
+        if(kind!=='trial'&&!await replaceAllowed(kind))return;
+        if(!Sound.direct){filePurpose=kind;$('file').click();return}
+        // Recording setup is cancellable even if a WebView never answers the permission prompt.
+        beginRecord(kind).catch(showError);return;
+      }
+      case 'file':
+        if(arg!=='trial'&&!await replaceAllowed(arg))return;
+        filePurpose=arg;$('file').value='';$('file').click();return;
+      case 'skip':
+        if(current()&&current().audio&&!await ask('删除本句并跳过？','本题的辰溪话、普通话说明和标记将会一起清除。','删除并跳过'))return;
+        session=await CX.change(session,session.pos,'skip');return advance();
+      case 'savenote':note('本题的文字说明已保存。',true);return;
+      case 'delvoice':
+        if(await ask('删除普通话录音？','辰溪话和文字说明保留。','删除')){
+          session=await CX.change(session,session.pos,'voice',null);return take();
+        }return;
+      case 'flag':session=await CX.change(session,session.pos,'flag');return take();
+      case 'next':return advance();
+      case 'review':return review();
+      case 'jump':session=await CX.move(session,+arg);return take();
+      case 'take':return take();
+      case 'confirm':return finalReview();
+      case 'seal':{
+        if(!$('agree').checked)return;
+        const train=$('train').checked;
+        if(!await ask('确认生成加密包？','共 '+counts(session)+' 句。'+(train?'你选择了本机训练。':'你没有同意训练。')+'生成后不能再改录。','生成加密包'))return;
+        $('job').textContent='正在本机加密，请稍等…';
+        try{
+          const result=await CX.seal(session,train);
+          session=result.done;sealedBytes=result.packet;return finished();
+        }finally{if($('job'))$('job').textContent='请保留本页并重试。'}
+      }
+      case 'sealed':return finished();
+      case 'share':
+        if(!downloadable)return;
+        try{await navigator.share({files:[downloadable]});note('请向邀请人确认文件是否收到。',true)}
+        catch(e){note(e.name==='AbortError'?'已取消分享，加密包仍在这里。':'没有打开分享窗口。请保存文件后用微信发送。')}
+        return;
+      case 'copyreceipt':return copy('回执 '+session.receipt+'\n撤回码 '+session.withdraw,'已复制，请自己保管。');
+      case 'transfer':piece=0;return transfer();
+      case 'transferlink':return copy(url+'#receive','已复制接收页地址，去系统浏览器粘贴。');
+      case 'prevpart':piece=Math.max(0,piece-1);return transfer();
+      case 'nextpart':piece=Math.min(Math.ceil(sealedBytes.byteLength/blockSize)-1,piece+1);return transfer();
+      case 'piece':return sharePart();
+      case 'acceptpart':return receivePiece();
+    }
+  }
+  document.addEventListener('click',async e=>{
+    const button=e.target.closest('[data-act]');
+    if(!button||button.disabled||askResolve)return;
+    const key=button.dataset.act;
+    if(rec){if(key==='stop')await stopMic();else if(key==='cancel')await cancelMic();return}
+    if(job||view==='loading')return;
+    job=true;
+    try{await dispatch(key)}catch(e){showError(e)}finally{job=false}
+  });
+  $('file').onchange=async e=>{
+    const file=e.target.files[0];if(!file||job||rec)return;
+    const kind=filePurpose;
+    job=true;
+    try{
+      if(!await ask('使用选中的这段声音？','请确认只包含本人同意提供的声音。原文件仍会保留在手机上。','使用录音'))return;
+      await acceptAudio(kind,await Sound.fromFile(file,kind==='voice'?15:kind==='trial'?8:session.deck.limit_seconds));
+    }catch(e){showError(e)}finally{job=false;$('file').value=''}
+  };
+  if(window.top!==window.self){unsupported();return}
+  CX.open().then(async()=>{
+    ready=true;
+    if(location.hash==='#receive')receive();else await home();
+  }).catch(e=>{unsupported();showError(e)});
+})();
+</script>
+</body>
+</html>
